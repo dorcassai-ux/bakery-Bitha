@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - BITHA Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">BITHA</a>
+    <div class="header-actions">
+      <nav id="account-nav" class="account-nav" aria-label="Account"></nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow">
+    <h1 class="page-title">Log in</h1>
+    <form id="login-form" class="panel" novalidate>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field">Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="error" role="alert"></p>
+      <button type="submit" class="btn primary wide">Log in</button>
+    </form>
+
+    <h2 class="section-title">New here? Create an account</h2>
+    <form id="register-form" class="panel" novalidate>
+      <label class="field">Your name
+        <input name="name" type="text" autocomplete="name" required>
+      </label>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field">Phone number
+        <input name="phone" type="tel" autocomplete="tel" required>
+      </label>
+      <label class="field">Password (at least 8 characters)
+        <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="error" role="alert"></p>
+      <button type="submit" class="btn primary wide">Create account</button>
+    </form>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

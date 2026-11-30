@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BITHA Bakery</title>
+  <meta name="description" content="Order fresh bread, pastries, cakes and snacks from BITHA Bakery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">BITHA</a>
+    <div class="header-actions">
+      <nav id="account-nav" class="account-nav" aria-label="Account"></nav>
+      <button id="open-tray" class="tray-btn" type="button" aria-haspopup="dialog">
+        Your tray <span id="tray-count" class="count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Fresh bread and pastries, ready when you are.</h1>
+      <p>Pick what you want, add it to your tray, and place your order for pickup or delivery.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Menu filters">
+      <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      <label class="search">
+        <span class="sr-only">Search the menu</span>
+        <input id="search" type="search" placeholder="Search the menu" autocomplete="off">
+      </label>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+    <div id="product-grid" class="grid"></div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>BITHA Bakery</p>
+  </footer>
+
+  <dialog id="tray" aria-labelledby="tray-title">
+    <div class="tray-inner">
+      <div class="tray-head">
+        <h2 id="tray-title">Your tray</h2>
+        <button id="close-tray" class="icon-btn" type="button" aria-label="Close tray">&times;</button>
+      </div>
+
+      <div id="tray-cart">
+        <p id="tray-empty" class="empty">Your tray is empty. Add something from the menu.</p>
+        <ul id="tray-lines" class="lines"></ul>
+
+        <div id="tray-footer" hidden>
+          <p class="total-row"><span>Total</span><strong id="tray-total">0</strong></p>
+
+          <div id="login-prompt" class="login-prompt" hidden>
+            <p>Log in or create an account to place your order. Your tray will be waiting.</p>
+            <a class="btn primary wide" href="/login?next=/">Log in or create account</a>
+          </div>
+
+          <form id="order-form" novalidate hidden>
+            <label class="field">Your name
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="field">Phone number
+              <input name="phone" type="tel" autocomplete="tel" required>
+            </label>
+
+            <fieldset class="field">
+              <legend>How do you want it?</legend>
+              <label class="choice"><input type="radio" name="fulfilment" value="Pickup" checked> Pickup</label>
+              <label class="choice"><input type="radio" name="fulfilment" value="Delivery"> Delivery</label>
+            </fieldset>
+
+            <label id="address-field" class="field" hidden>Delivery address
+              <input name="address" type="text" autocomplete="street-address">
+            </label>
+
+            <label class="field">Note for the baker (optional)
+              <textarea name="note" rows="2"></textarea>
+            </label>
+
+            <p id="form-error" class="error" role="alert"></p>
+            <button type="submit" class="btn primary wide">Place order</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="tray-done" hidden>
+        <h3 id="done-title"></h3>
+        <p id="done-message"></p>
+        <p class="total-row"><span>Order total</span><strong id="done-total"></strong></p>
+        <button id="done-close" class="btn primary wide" type="button">Keep browsing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/script.js"></script>
+</body>
+</html>

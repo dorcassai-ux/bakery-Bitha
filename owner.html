@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner dashboard - BITHA Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">BITHA</a>
+    <div class="header-actions">
+      <nav id="account-nav" class="account-nav" aria-label="Account"></nav>
+    </div>
+  </header>
+
+  <main class="wrap owner">
+    <h1 class="page-title">Owner dashboard</h1>
+
+    <div class="owner-cols">
+      <section aria-labelledby="orders-title">
+        <h2 id="orders-title" class="section-title">Orders</h2>
+        <p id="orders-status" class="status" role="status">Loading orders…</p>
+        <div id="owner-orders"></div>
+      </section>
+
+      <section aria-labelledby="products-title">
+        <h2 id="products-title" class="section-title">Products</h2>
+        <ul id="owner-products" class="product-rows"></ul>
+
+        <form id="product-form" class="panel" novalidate>
+          <h3 id="product-form-title">Add a product</h3>
+          <label class="field">Name
+            <input name="name" type="text" required>
+          </label>
+          <label class="field">Category
+            <input name="category" type="text" list="category-list" required>
+            <datalist id="category-list"></datalist>
+          </label>
+          <label class="field">Price
+            <input name="price" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+          </label>
+          <label class="field">Description
+            <textarea name="description" rows="2"></textarea>
+          </label>
+          <label class="field">Emoji shown on the card
+            <input name="emoji" type="text" maxlength="4" value="🍞">
+          </label>
+          <label class="field">Card colour
+            <select name="tint">
+              <option value="butter">Butter</option>
+              <option value="pistachio">Pistachio</option>
+              <option value="rose">Rose</option>
+              <option value="lilac">Lilac</option>
+            </select>
+          </label>
+          <label class="field">Photo path (optional)
+            <input name="image" type="text" placeholder="images/sugar-bread.jpg">
+          </label>
+          <label class="choice"><input type="checkbox" name="available" checked> Available to order</label>
+
+          <p id="product-msg" class="error" role="alert"></p>
+          <button type="submit" id="product-save" class="btn primary wide">Add product</button>
+          <button type="button" id="product-cancel" class="btn wide" hidden>Cancel editing</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/owner.js"></script>
+</body>
+</html>
