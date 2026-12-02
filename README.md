@@ -93,4 +93,4 @@ Settings are read from `.env` (an example with placeholders is in the repo):
 ![CloudWatch alarm](screenshots/18-cloudwatch-cpu-alarm.png)
 
 ## Documentation
-Full write-up with all screenshots: [docs/Bakery_Cloud_Deployment_Documentation.docx](docs/Bakery_Cloud_Deployment_Documentation.docx)
+Full write-up with all screenshots: [docs/Bakery_Cloud_Deployment_Documentation.pdf](docs/Bakery_Cloud_Deployment_Documentation.pdf)
